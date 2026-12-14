@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Rifa Faixa Preta 2027</title><meta name="claude:search" content="Rifa online de 200 números para um exame de faixa preta: os parentes escolhem números livres e enviam o pedido de reserva pelo WhatsApp. O organizador controla vendas, pagamentos, sorteio e backup. Visual azul de artes marciais."><style id="css">
+:root{--bg:#e8eeff;--card:#fff;--tx:#0b1f5c;--mut:#5a6aa0;--pri:#1746c9;--onpri:#fff;--free:#fff;--res:#ffd54a;--paid:#2fb36d;--line:#c9d4f5;--bad:#d33;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#050d2b;--card:#0f1d4d;--tx:#eaf0ff;--mut:#9fb0e6;--pri:#4d7dff;--free:#16286a;--res:#c9a21c;--paid:#25975c;--line:#27408f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#050d2b;--card:#0f1d4d;--tx:#eaf0ff;--mut:#9fb0e6;--pri:#4d7dff;--free:#16286a;--res:#c9a21c;--paid:#25975c;--line:#27408f;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:12px 12px 110px}
+header{background:linear-gradient(135deg,#0a2a8f,#1746c9);color:#fff;border-radius:16px;padding:16px;text-align:center}
+header h1{margin:0;font-size:2rem;letter-spacing:2px}
+header p{margin:4px 0 0;opacity:.95}
+.pill{display:inline-block;background:#fff;color:#0a2a8f;border-radius:999px;padding:4px 14px;font-weight:800;margin:8px 4px 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center}
+.stat b{display:block;font-size:1.05rem}.stat span{font-size:.75rem;color:var(--mut)}
+.meta{font-size:.85rem;color:var(--mut);text-align:center;margin:-4px 0 10px}
+nav{display:flex;gap:6px;margin-bottom:10px}
+nav button{flex:1;padding:10px;border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:10px;font-weight:700;font-size:.95rem}
+nav button.on{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+button{font:inherit;cursor:pointer}
+input,textarea,select{font:inherit;width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--tx)}
+label{display:block;font-weight:700;font-size:.85rem;margin:10px 0 4px}
+.tools{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.tools input{flex:1;min-width:140px}
+.legend{display:flex;gap:10px;font-size:.8rem;color:var(--mut);flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px;border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+@media(min-width:560px){.grid{grid-template-columns:repeat(10,1fr)}}
+.n{padding:10px 0;border-radius:9px;border:2px solid var(--line);background:var(--free);color:var(--tx);font-weight:800;font-size:.95rem}
+.n.res{background:var(--res);color:#2b2200;border-color:transparent}
+.n.paid{background:var(--paid);color:#fff;border-color:transparent}
+.n.sel{outline:3px solid var(--pri);outline-offset:1px;background:var(--pri);color:#fff}
+.n.dim{opacity:.25}
+.n.win{box-shadow:0 0 0 3px gold;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.card h3{margin:0 0 6px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.btn{padding:10px 14px;border-radius:10px;border:1px solid var(--pri);background:var(--pri);color:var(--onpri);font-weight:700;text-decoration:none;display:inline-block}
+.btn.alt{background:transparent;color:var(--pri)}
+.btn.ok{background:var(--paid);border-color:var(--paid);color:#fff}
+.btn.bad{background:transparent;border-color:var(--bad);color:var(--bad)}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+.chip{padding:2px 8px;border-radius:999px;font-size:.8rem;font-weight:700;background:var(--res);color:#2b2200}
+.chip.paid{background:var(--paid);color:#fff}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;align-items:center;justify-content:center;z-index:5}
+.ov{position:fixed;inset:0;background:rgba(0,10,40,.6);display:flex;align-items:flex-end;justify-content:center;z-index:9}
+@media(min-width:560px){.ov{align-items:center}}
+.modal{background:var(--card);color:var(--tx);width:100%;max-width:460px;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));max-height:92vh;overflow:auto}
+@media(min-width:560px){.modal{border-radius:18px}}
+.seg{display:flex;gap:8px}.seg button{flex:1;padding:10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--tx);font-weight:700}
+.seg button.on.p{background:var(--paid);color:#fff;border-color:var(--paid)}
+.seg button.on.r{background:var(--res);color:#2b2200;border-color:var(--res)}
+.big{font-size:3rem;font-weight:900;text-align:center;color:var(--pri);margin:8px 0}
+.mut{color:var(--mut);font-size:.85rem}
+.empty{text-align:center;color:var(--mut);padding:24px}
+[hidden]{display:none!important}
+.tbar{display:grid;grid-template-columns:repeat(3,1fr)}
+.note{background:var(--card);border:1px solid var(--pri);border-radius:12px;padding:10px 12px;margin:10px 0;font-size:.9rem}
+</style></head><body><div id="root" class="wrap"></div><script type="application/json" id="data">{"cfg":{"name":"Rodrigo","title":"Exame de Faixa Preta 2027","price":10,"prize":200,"phone":"79988724372","pix":"","link":""},"taken":{}}</script><script id="js">const TOTAL=200,KEY='rifa-faixa-preta-v1';
+const HEAD='<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Rifa Faixa Preta 2027</title><meta name="claude:search" content="Rifa online de 200 números para um exame de faixa preta: os parentes escolhem números livres e enviam o pedido de reserva pelo WhatsApp. O organizador controla vendas, pagamentos, sorteio e backup. Visual azul de artes marciais.">';
+const SK='<header><h1>🥋 RIFA</h1><p id="hsub"></p><span class="pill" id="hprize"></span><span class="pill" id="hprice"></span></header><div id="guest"></div><div class="stats" id="stats"></div><div class="meta" id="meta"></div><div id="pub"></div><nav id="tabs"></nav><section id="v-nums"><div class="tools"><input id="q" type="search" placeholder="Buscar nome ou número"></div><div class="legend"><span><i style="background:var(--free)"></i>Livre</span><span><i style="background:var(--res)"></i>Reservado</span><span id="lgp"><i style="background:var(--paid)"></i>Pago</span><span><i style="background:var(--pri)"></i>Selecionado</span></div><p class="mut" id="hint"></p><div class="grid" id="grid"></div></section><section id="v-buy" hidden></section><section id="v-more" hidden></section><div class="bar" id="selbar" hidden></div><div class="ov" id="ov" hidden></div>';
+const D=JSON.parse(document.getElementById('data').textContent);
+const pad=i=>String(i).padStart(3,'0');
+const money=v=>'R$ '+Number(v).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const h=(t,p={},...c)=>{const e=document.createElement(t);for(const k in p){if(k==='class')e.className=p[k];else if(k.startsWith('on'))e.addEventListener(k.slice(2),p[k]);else e.setAttribute(k,p[k]);}c.flat().forEach(x=>{if(x!=null&&x!==false)e.append(x instanceof Node?x:document.createTextNode(x));});return e;};
+const $=id=>document.getElementById(id);
+const root=$('root');root.innerHTML=SK;
+function base(){const s={};for(const n in D.taken)s[n]={buyer:'(sem nome)',phone:'',paid:D.taken[n]==='p',ts:0};return {cfg:Object.assign({name:'Rodrigo',title:'Exame de Faixa Preta 2027',price:10,prize:200,phone:'',pix:'',link:''},D.cfg),sales:s,winner:null};}
+function load(){try{const r=localStorage.getItem(KEY);if(r){const d=JSON.parse(r);if(d&&d.sales&&d.cfg){d.cfg=Object.assign(base().cfg,d.cfg);return d;}}}catch(e){}return base();}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+let S=load(),admin=false,view='nums',sel=new Set(),q='',notice='';
+const cfgv=()=>admin?S.cfg:D.cfg;
+function change(){save();render();}
+function wa(phone,text){let d=(phone||'').replace(/\D/g,'');if(d&&d.length<=11)d='55'+d;return 'https://wa.me/'+d+'?text='+encodeURIComponent(text);}
+const copy=async t=>{try{await navigator.clipboard.writeText(t);return true;}catch(e){return false;}};
+function freeNums(){const a=[];for(let i=1;i<=TOTAL;i++){const n=pad(i);if(!(admin?S.sales[n]:D.taken[n]))a.push(n);}return a;}
+function buyers(){const m={};for(const n in S.sales){const s=S.sales[n],k=s.buyer.trim().toLowerCase();if(!m[k])m[k]={name:s.buyer.trim(),phone:'',nums:[]};m[k].nums.push(n);if(s.phone)m[k].phone=s.phone;}Object.values(m).forEach(b=>b.nums.sort());return Object.values(m).sort((a,b)=>a.name.localeCompare(b.name));}
+const pubTaken=()=>{const t={};for(const n in S.sales)t[n]=S.sales[n].paid?'p':'r';return t;};
+const sig=t=>Object.keys(t).sort().map(k=>k+t[k]).join(',');
+const PUBK=['name','title','price','prize','phone','pix','link'];
+function buildDoc(){
+  const data={cfg:{},taken:pubTaken()};PUBK.forEach(k=>data.cfg[k]=S.cfg[k]);
+  const json=JSON.stringify(data).replace(/</g,'\\u003c');
+  return '<!DOCTYPE html>\n<html lang="pt-BR"><head>'+HEAD+'<style id="css">'+$('css').textContent+'</style></head><body><div id="root" class="wrap"></div><script type="application/json" id="data">'+json+'<\/script><script id="js">'+$('js').textContent+'<\/script></body></html>';
+}
+
+function render(){
+  const c=cfgv(),price=+c.price||0,prize=+c.prize||0;
+  const taken=admin?Object.keys(S.sales):Object.keys(D.taken),sold=taken.length;
+  $('hsub').textContent='Ajude '+c.name+' a realizar o '+c.title;
+  $('hprize').textContent='Prêmio: '+money(prize);$('hprice').textContent='Número: '+money(price);
+  const st=$('stats');
+  if(admin){
+    const paid=Object.keys(S.sales).filter(n=>S.sales[n].paid).length;
+    st.style.gridTemplateColumns='';
+    st.replaceChildren(...[[money(paid*price),'Recebido'],[money((sold-paid)*price),'A receber'],[sold+'/'+TOTAL,'Vendidos'],[TOTAL-sold,'Livres']].map(([a,b])=>h('div',{class:'stat'},h('b',{},a),h('span',{},b))));
+    $('meta').textContent='Meta se vender tudo: '+money(TOTAL*price)+' · sobra após o prêmio: '+money(TOTAL*price-prize);
+  }else{
+    st.style.gridTemplateColumns='repeat(3,1fr)';
+    st.replaceChildren(...[[TOTAL-sold,'Livres'],[sold,'Reservados'],[money(price),'Cada número']].map(([a,b])=>h('div',{class:'stat'},h('b',{},a),h('span',{},b))));
+    $('meta').textContent='';
+  }
+  $('tabs').hidden=!admin;$('pub').hidden=!admin;$('guest').hidden=admin;$('lgp').hidden=!admin;
+  $('hint').textContent=admin?'Toque em números livres para selecionar vários e vender. Toque em um vendido para editar.':'Toque nos números livres que quiser e depois em Reservar.';
+  if(!admin)view='nums';
+  $('tabs').replaceChildren(...[['nums','Números'],['buy','Compradores'],['more','Mais']].map(([k,l])=>h('button',{class:view===k?'on':'',onclick:()=>{view=k;render();}},l)));
+  $('v-nums').hidden=view!=='nums';$('v-buy').hidden=view!=='buy';$('v-more').hidden=view!=='more';
+  renderGrid();renderBar();
+  if(admin){renderPub();if(view==='buy')renderBuyers();if(view==='more')renderMore();}else renderGuest();
+}
+function renderGuest(){
+  const c=D.cfg,box=$('guest'),ok=h('span',{class:'mut'});
+  box.replaceChildren(
+    notice?h('div',{class:'note'},notice):null,
+    h('div',{class:'card'},h('b',{},'Como reservar'),h('div',{class:'mut'},'1) Toque nos números livres. 2) Toque em Reservar e envie o pedido pelo WhatsApp. 3) Pague por Pix e aguarde a confirmação.'),
+      c.pix?h('div',{class:'row'},h('span',{},'Pix: '),h('b',{},c.pix),h('button',{class:'btn alt',onclick:async()=>{ok.textContent=(await copy(c.pix))?'Copiado!':'Copie manualmente.';}},'Copiar'),ok):null));
+}
+function renderPub(){
+  const c=S.cfg,dirty=sig(pubTaken())!==sig(D.taken)||PUBK.some(k=>String(c[k])!==String(D.cfg[k]));
+  const msg=h('div',{class:'mut'});
+  const btn=h('button',{class:'btn '+(dirty?'ok':'alt'),onclick:async()=>{
+    btn.disabled=true;msg.textContent='Publicando…';
+    try{const a=await claude.use('artifact');await a.publish(buildDoc());}
+    catch(e){btn.disabled=false;msg.textContent=e&&e.code==='conflict'?'Página atualizada por outra pessoa. Recarregando…':'Não foi possível publicar ('+((e&&e.code)||'erro')+').';}
+  }},'📤 Atualizar página dos parentes');
+  $('pub').replaceChildren(h('div',{class:'card'},
+    h('b',{},dirty?'Há mudanças que os parentes ainda não veem':'Página dos parentes está atualizada ✓'),
+    !c.phone?h('div',{class:'mut',style:'color:var(--bad)'},'Configure seu WhatsApp em Mais antes de publicar, senão os pedidos não chegam até você.'):null,
+    h('div',{class:'row'},btn),msg));
+}
+
+function renderGrid(){
+  const ql=q.trim().toLowerCase();
+  $('grid').replaceChildren(...Array.from({length:TOTAL},(_,i)=>{
+    const n=pad(i+1);let cls='n',s=null,tk=false;
+    if(admin){s=S.sales[n];tk=!!s;if(s)cls+=s.paid?' paid':' res';}
+    else{tk=!!D.taken[n];if(tk)cls+=' res';}
+    if(sel.has(n))cls+=' sel';
+    if(admin&&S.winner&&S.winner.n===n)cls+=' win';
+    if(ql&&admin){const hit=n.includes(ql)||(s&&s.buyer.toLowerCase().includes(ql));if(!hit)cls+=' dim';}
+    return h('button',{class:cls,title:s?s.buyer:(tk?'Reservado':'Livre'),onclick:()=>tapNum(n,tk)},n);
+  }));
+}
+$('q').addEventListener('input',e=>{q=e.target.value;renderGrid();});
+function tapNum(n,tk){
+  if(tk){if(admin)openSale([n]);return;}
+  sel.has(n)?sel.delete(n):sel.add(n);renderGrid();renderBar();
+}
+function renderBar(){
+  const b=$('selbar');b.hidden=sel.size===0;if(!sel.size)return;
+  const list=[...sel].sort(),txt=list.join(', ');
+  b.replaceChildren(h('span',{},h('b',{},list.length+': '),txt.slice(0,32)+(txt.length>32?'…':'')),
+    h('button',{class:'btn ok',onclick:()=>admin?openSale(list):openRequest(list)},(admin?'Vender · ':'Reservar · ')+money(list.length*cfgv().price)),
+    h('button',{class:'btn alt',onclick:()=>{sel.clear();renderGrid();renderBar();}},'Limpar'));
+}
+
+function closeModal(){$('ov').hidden=true;$('ov').replaceChildren();}
+function openModal(...kids){$('ov').replaceChildren(h('div',{class:'modal'},...kids));$('ov').hidden=false;}
+$('ov').addEventListener('click',e=>{if(e.target===$('ov'))closeModal();});
+
+function openRequest(list){
+  const c=D.cfg,name=h('input',{type:'text',placeholder:'Seu nome',autocomplete:'name'});
+  const msgFor=()=>'Oi, '+c.name+'! Quero reservar na rifa do seu '+c.title+': números '+list.join(', ')+' ('+money(list.length*c.price)+'). Meu nome: '+name.value.trim()+'. Vou pagar por Pix! 🥋';
+  const err=h('div',{class:'mut',style:'color:var(--bad)'});
+  const a=h('a',{class:'btn ok',target:'_blank',rel:'noopener',href:'#'},'Enviar pedido pelo WhatsApp');
+  const upd=()=>a.setAttribute('href',wa(c.phone,msgFor()));upd();name.addEventListener('input',upd);
+  a.addEventListener('click',async e=>{
+    if(!name.value.trim()){e.preventDefault();err.textContent='Informe seu nome.';return;}
+    if(!c.phone){e.preventDefault();await copy(msgFor());err.textContent='O WhatsApp do organizador não foi configurado. Copiei a mensagem: envie para ele.';return;}
+    notice='Pedido enviado! Os números '+list.join(', ')+' ficam reservados quando '+c.name+' confirmar pelo WhatsApp. Depois é só pagar o Pix.';
+    setTimeout(()=>{sel.clear();closeModal();render();},80);
+  });
+  openModal(h('h3',{},'Reservar '+list.length+' número(s)'),h('div',{class:'chips'},...list.map(n=>h('span',{class:'chip'},n))),
+    h('div',{class:'mut'},'Total: '+money(list.length*c.price)),h('label',{},'Seu nome'),name,err,
+    h('div',{class:'row'},a,h('button',{class:'btn alt',onclick:closeModal},'Cancelar')));
+}
+
+function openSale(nums){
+  const ex=nums.length===1?S.sales[nums[0]]:null;let paid=ex?!!ex.paid:false;
+  const name=h('input',{type:'text',placeholder:'Nome do comprador',list:'bl',autocomplete:'off'});
+  const phone=h('input',{type:'tel',placeholder:'WhatsApp com DDD (opcional)'});
+  const dl=h('datalist',{id:'bl'},...buyers().map(b=>h('option',{value:b.name})));
+  if(ex){name.value=ex.buyer;phone.value=ex.phone||'';}
+  name.addEventListener('change',()=>{const b=buyers().find(x=>x.name.toLowerCase()===name.value.trim().toLowerCase());if(b&&!phone.value)phone.value=b.phone;});
+  const bR=h('button',{onclick:()=>{paid=false;sync();}},'⏳ Reservado'),bP=h('button',{onclick:()=>{paid=true;sync();}},'✅ Pago');
+  const sync=()=>{bR.className='r'+(!paid?' on':'');bP.className='p'+(paid?' on':'');};sync();
+  const err=h('div',{class:'mut',style:'color:var(--bad)'});
+  openModal(h('h3',{},nums.length>1?'Vender '+nums.length+' números':'Número '+nums[0]),
+    h('div',{class:'chips'},...nums.map(n=>h('span',{class:'chip'},n))),h('div',{class:'mut'},'Total: '+money(nums.length*S.cfg.price)),
+    h('label',{},'Comprador'),name,dl,h('label',{},'WhatsApp'),phone,h('label',{},'Pagamento'),h('div',{class:'seg'},bR,bP),err,
+    h('div',{class:'row'},
+      h('button',{class:'btn ok',onclick:()=>{const nm=name.value.trim();if(!nm){err.textContent='Informe o nome do comprador.';name.focus();return;}
+        nums.forEach(n=>{S.sales[n]={buyer:nm,phone:phone.value.trim(),paid,ts:Date.now()};sel.delete(n);});closeModal();change();}},'Salvar'),
+      ex?h('button',{class:'btn bad',onclick:()=>{delete S.sales[nums[0]];if(S.winner&&S.winner.n===nums[0])S.winner=null;closeModal();change();}},'Liberar número'):null,
+      h('button',{class:'btn alt',onclick:closeModal},'Cancelar')));
+}
+
+function renderBuyers(){
+  const el=$('v-buy'),list=buyers();
+  if(!list.length){el.replaceChildren(h('div',{class:'empty'},'Nenhuma venda ainda.'));return;}
+  el.replaceChildren(...list.map(b=>{
+    const p=S.cfg.price,np=b.nums.filter(n=>S.sales[n].paid).length,pend=b.nums.length-np;
+    const msg='Oi, '+b.name.split(' ')[0]+'! Passando para lembrar do Pix da rifa para meu exame de Faixa Preta. Números: '+b.nums.join(', ')+'. Total a pagar: '+money(pend*p)+(S.cfg.pix?'. Pix: '+S.cfg.pix:'')+'. Obrigado pelo apoio! 🥋';
+    return h('div',{class:'card'},h('h3',{},b.name),h('div',{class:'mut'},b.phone||'Sem WhatsApp'),
+      h('div',{class:'chips'},...b.nums.map(n=>h('span',{class:'chip'+(S.sales[n].paid?' paid':''),onclick:()=>openSale([n])},n))),
+      h('div',{},b.nums.length+' número(s) · pago '+money(np*p)+' · pendente '+money(pend*p)),
+      h('div',{class:'row'},
+        pend?h('button',{class:'btn ok',onclick:()=>{b.nums.forEach(n=>S.sales[n].paid=true);change();}},'Marcar tudo pago'):null,
+        pend?h('a',{class:'btn alt',href:wa(b.phone,msg),target:'_blank',rel:'noopener'},'Cobrar no WhatsApp'):null));
+  }));
+}
+
+function renderMore(){
+  const el=$('v-more'),c=S.cfg,free=freeNums();
+  const text='🥋 RIFA – Ajude-me a realizar meu '+c.title+'!\nPrêmio: '+money(c.prize)+' | Cada número: '+money(c.price)+'\nAinda livres: '+free.length+' números.\n'+(c.link?'\nEscolha o seu aqui: '+c.link+'\n':'')+'\nObrigado pelo apoio! 🙏';
+  const copied=h('span',{class:'mut'});
+  const share=h('div',{class:'card'},h('h3',{},'📣 Divulgar'),
+    h('div',{class:'mut'},'Para os parentes reservarem sozinhos: toque em Compartilhar (no topo da página) e ative o link para qualquer pessoa. Cole o link abaixo em Configurações e publique.'),
+    h('div',{class:'row'},h('a',{class:'btn',href:wa('',text),target:'_blank',rel:'noopener'},'Enviar no WhatsApp'),
+      h('button',{class:'btn alt',onclick:async()=>{copied.textContent=(await copy(text))?'Copiado!':'Não foi possível copiar.';}},'Copiar texto'),copied));
+  const paidNums=Object.keys(S.sales).filter(n=>S.sales[n].paid).sort();
+  const out=h('div',{class:'big'},S.winner?S.winner.n:'---'),info=h('div',{class:'mut',style:'text-align:center'});
+  const showW=()=>{if(S.winner){const s=S.sales[S.winner.n];info.textContent=s?'Ganhador(a): '+s.buyer+(s.phone?' · '+s.phone:''):'Número liberado depois do sorteio.';}else info.textContent=paidNums.length?'Sorteia entre os '+paidNums.length+' números pagos.':'Marque números como pagos para poder sortear.';};showW();
+  const draw=h('div',{class:'card'},h('h3',{},'🎲 Sorteio'),out,info,
+    h('div',{class:'row'},h('button',{class:'btn',onclick:()=>{if(!paidNums.length)return;let i=0;const t=setInterval(()=>{out.textContent=paidNums[Math.floor(Math.random()*paidNums.length)];if(++i>25){clearInterval(t);const b=new Uint32Array(1);crypto.getRandomValues(b);const n=paidNums[b[0]%paidNums.length];S.winner={n,ts:Date.now()};save();out.textContent=n;showW();renderGrid();}},70);}},'Sortear'),
+      S.winner?h('button',{class:'btn alt',onclick:()=>{S.winner=null;change();}},'Limpar resultado'):null),
+    h('div',{class:'mut',style:'margin-top:8px'},'Para dar transparência, sorteie em chamada de vídeo com a família ou use a Loteria Federal.'));
+  const f=(lbl,key,type)=>{const i=h('input',{type:type||'text'});i.value=c[key];i.addEventListener('change',()=>{c[key]=type==='number'?Math.max(0,+i.value||0):i.value.trim();change();});return [h('label',{},lbl),i];};
+  const cfg=h('div',{class:'card'},h('h3',{},'⚙️ Configurações'),h('div',{class:'mut'},'WhatsApp, Pix e link aparecem na página dos parentes.'),
+    ...f('Seu nome','name'),...f('Título do evento','title'),...f('Valor do número (R$)','price','number'),...f('Prêmio (R$)','prize','number'),
+    ...f('Seu WhatsApp com DDD (recebe os pedidos)','phone','tel'),...f('Sua chave Pix','pix'),...f('Link da página dos parentes','link','url'));
+  const ta=h('textarea',{rows:'4',spellcheck:'false'});ta.value=JSON.stringify(S);const msg=h('div',{class:'mut'});
+  const bk=h('div',{class:'card'},h('h3',{},'💾 Backup'),h('div',{class:'mut'},'Os dados dos compradores ficam só neste aparelho. Copie o código e guarde no WhatsApp ou nas notas.'),ta,
+    h('div',{class:'row'},h('button',{class:'btn',onclick:async()=>{ta.value=JSON.stringify(S);if(await copy(ta.value))msg.textContent='Código copiado!';else{ta.select();msg.textContent='Copie o código manualmente.';}}},'Copiar backup'),
+      h('button',{class:'btn alt',onclick:()=>{try{const d=JSON.parse(ta.value);if(!d||typeof d.sales!=='object'||!d.cfg)throw 0;S=d;sel.clear();change();}catch(e){msg.textContent='Código inválido.';}}},'Restaurar')),msg);
+  let armed=false;
+  const rb=h('button',{class:'btn bad',onclick:()=>{if(!armed){armed=true;rb.textContent='Toque de novo para apagar tudo';setTimeout(()=>{armed=false;rb.textContent='Zerar rifa';},4000);return;}S=base();S.sales={};sel.clear();change();}},'Zerar rifa');
+  el.replaceChildren(share,draw,cfg,bk,h('div',{class:'card'},h('h3',{},'🧹 Recomeçar'),h('div',{class:'mut'},'Apaga vendas e sorteio neste aparelho.'),h('div',{class:'row'},rb)));
+}
+render();
+(async()=>{try{if(!window.claude||!claude.use)return;const u=await claude.use('user');if(u&&((await u.isOwner())||(await u.canEdit()))){admin=true;sel.clear();render();}}catch(e){}})();
+</script></body></html>
